@@ -1,61 +1,67 @@
-[project]
-name = "pydantic-to-typescript"
-version = "2.0.0"
-description = "Convert pydantic models to typescript interfaces"
-authors = [
-    {name = "Phillip Dupuis", email = "phillip_dupuis@alumni.brown.edu"},
-]
-license = {text = "MIT"}
-readme = "README.md"
-requires-python = ">=3.8"
-keywords = ["pydantic", "typescript", "annotations", "validation", "interface"]
-classifiers = [
-    "Development Status :: 5 - Production/Stable",
-    "License :: OSI Approved :: MIT License",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-]
-dependencies = [
-    "pydantic",
-]
-
-[project.urls]
-Homepage = "https://github.com/phillipdupuis/pydantic-to-typescript"
-Repository = "https://github.com/phillipdupuis/pydantic-to-typescript"
-
-[project.scripts]
-pydantic2ts = "pydantic2ts.cli.script:main"
-
-[project.optional-dependencies]
-dev = [
-    "pytest",
-    "pytest-cov",
-    "coverage",
-    "ruff",
-]
-
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[project]
+name = "pydantic-to-ts-pro"
+version = "3.0.0"
+description = "Pure-Python Pydantic v2 to TypeScript interfaces, JSDoc & Zod schema generator with zero Node dependency"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Phillip Dupuis", email = "phillip_dupuis@alumni.brown.edu" },
+    { name = "xedotech", email = "Oviezibe.official@gmail.com" },
+]
+keywords = ["pydantic", "typescript", "zod", "codegen", "jsdoc", "schema"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Code Generators",
+    "Typing :: Typed",
+]
+dependencies = [
+    "pydantic>=2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/xedotech/pydantic-to-ts-pro"
+Repository = "https://github.com/xedotech/pydantic-to-ts-pro"
+Upstream = "https://github.com/phillipdupuis/pydantic-to-typescript"
+
+[project.scripts]
+pydantic-to-ts-pro = "pydantic_to_ts.cli:main"
+pydantic2ts = "pydantic_to_ts.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
 [tool.hatch.build.targets.wheel]
-packages = ["pydantic2ts"]
+packages = ["src/pydantic_to_ts"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
 indent-width = 4
+target-version = "py310"
 
 [tool.ruff.format]
 quote-style = "double"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "B", "W"]
+select = ["E", "F", "I", "B", "W", "UP"]
 fixable = ["ALL"]
 ignore = ["E501"]
